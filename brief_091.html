@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creekstone Intelligence · 第091期 · 11-28~11-30</title>
+<style>
+:root {
+  --bg:#0a0a0a; --s1:#111; --s2:#161616; --s3:#1c1c1c;
+  --bd:#242424; --bd2:#2e2e2e;
+  --t1:#ebebeb; --t2:#aaa; --t3:#666; --t4:#444;
+  --gold:#C9A84C; --gold2:#9B7A2F; --gold3:rgba(201,168,76,.1);
+  --red:#E05252; --green:#52C47A; --blue:#5B8FE8; --purple:#9B7FE8; --orange:#E08C52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t1);font-family:-apple-system,'SF Pro Text','Helvetica Neue',sans-serif;font-size:14px;line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ── Layout ── */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--s1);border-right:1px solid var(--bd);position:fixed;top:0;left:0;height:100vh;overflow-y:auto;z-index:200;flex-shrink:0}
+.main{margin-left:220px;flex:1;min-width:0}
+
+/* ── Sidebar ── */
+.sb-logo{padding:18px 16px 12px;border-bottom:1px solid var(--bd)}
+.sb-brand{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.1em}
+.sb-issue{font-size:11px;color:var(--t3);margin-top:3px}
+.sb-sec{padding:12px 16px 4px;font-size:10px;font-weight:600;color:var(--t4);letter-spacing:.08em;text-transform:uppercase}
+.sb-item{display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;color:var(--t2);font-size:12.5px;border-left:2px solid transparent;transition:all .12s}
+.sb-item:hover{color:var(--t1);background:var(--s2)}
+.sb-item.active{color:var(--gold);border-left-color:var(--gold);background:var(--gold3)}
+.sb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sb-count{margin-left:auto;font-size:10px;background:var(--s3);color:var(--t3);padding:1px 6px;border-radius:10px}
+.sb-divider{border:none;border-top:1px solid var(--bd);margin:8px 0}
+
+/* ── Topbar ── */
+.topbar{background:var(--s1);border-bottom:1px solid var(--bd);padding:11px 24px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.topbar-left{}
+.topbar-title{font-size:15px;font-weight:600;color:var(--t1)}
+.topbar-sub{font-size:11px;color:var(--t3);margin-top:1px}
+.search{display:flex;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;width:260px}
+.search input{background:none;border:none;outline:none;color:var(--t1);font-size:12.5px;flex:1}
+.search input::placeholder{color:var(--t4)}
+
+/* ── Content ── */
+.content{padding:22px 28px;max-width:1060px}
+
+/* ── Stats ── */
+.stats{display:flex;gap:1px;background:var(--bd);border-radius:10px;overflow:hidden;margin-bottom:24px}
+.stat{flex:1;background:var(--s1);padding:12px 16px;text-align:center}
+.stat-n{font-size:20px;font-weight:800;color:var(--gold)}
+.stat-l{font-size:10px;color:var(--t3);margin-top:2px;letter-spacing:.03em}
+
+/* ── Section ── */
+.section{margin-bottom:36px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.sec-title{font-size:17px;font-weight:700}
+.sec-desc{font-size:12px;color:var(--t3)}
+.sec-rule{border:none;border-top:1px solid var(--bd);margin-bottom:18px}
+
+/* ── Trend cards ── */
+.trend-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tcard{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:16px;position:relative;overflow:hidden}
+.tcard.hot{border-color:rgba(201,168,76,.35);background:linear-gradient(135deg,rgba(201,168,76,.06) 0%,var(--s1) 60%)}
+.tcard-badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:8px}
+.b-hot{background:rgba(224,82,82,.12);color:var(--red)}
+.b-trend{background:rgba(201,168,76,.12);color:var(--gold)}
+.b-m&a{background:rgba(82,132,224,.12);color:var(--blue)}
+.b-debate{background:rgba(155,127,232,.12);color:var(--purple)}
+.tcard-title{font-size:13.5px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.tcard-body{font-size:12.5px;color:var(--t2);line-height:1.65;margin-bottom:10px}
+.tcard-impl{font-size:12px;color:var(--gold);background:rgba(201,168,76,.07);border-left:2px solid var(--gold2);padding:7px 10px;border-radius:0 5px 5px 0;line-height:1.55}
+.tcard-impl::before{content:"→ ";font-weight:700}
+.stars{position:absolute;top:14px;right:14px;color:var(--gold);font-size:11px;letter-spacing:.05em}
+
+/* ── Product launch cards ── */
+.launch-list{display:flex;flex-direction:column;gap:11px}
+.lcard{background:var(--s1);border:1px solid var(--bd);border-radius:11px;overflow:hidden}
+.lcard-head{padding:13px 16px;display:flex;align-items:flex-start;gap:10px}
+.lcard-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--s3)}
+.lcard-meta{flex:1;min-width:0}
+.lcard-name{font-size:14px;font-weight:700;line-height:1.3}
+.lcard-name a{color:var(--t1)}
+.lcard-name a:hover{color:var(--gold)}
+.lcard-who{font-size:11px;color:var(--t3);margin-top:2px}
+.lcard-tags{display:flex;gap:5px;align-items:center;margin-left:auto;flex-shrink:0}
+.tag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px}
+.tag-sec{background:rgba(224,82,82,.1);color:#e07575}
+.tag-model{background:rgba(155,127,232,.1);color:var(--purple)}
+.tag-agent{background:rgba(82,196,122,.1);color:var(--green)}
+.tag-infra{background:rgba(91,143,232,.1);color:var(--blue)}
+.tag-ent{background:rgba(224,140,82,.1);color:var(--orange)}
+.tag-vid{background:rgba(201,168,76,.1);color:var(--gold)}
+.lcard-body{padding:0 16px 13px}
+.lcard-short{font-size:12.5px;color:var(--t2);margin-bottom:8px;line-height:1.6}
+.lcard-detail{font-size:12.5px;color:var(--t2);background:var(--s2);border-radius:7px;padding:9px 12px;line-height:1.65;border-left:2px solid var(--bd2);display:none}
+.lcard-detail.open{display:block}
+.expand{background:none;border:1px solid var(--bd2);color:var(--t3);font-size:10.5px;padding:3px 10px;border-radius:5px;cursor:pointer;transition:all .12s;margin-bottom:6px}
+.expand:hover{border-color:var(--gold);color:var(--gold)}
+.lcard-link{font-size:11px;color:var(--blue);display:inline-flex;align-items:center;gap:3px;margin-top:4px}
+
+/* ── KOL grid ── */
+.kol-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.kcard{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:14px}
+.kcard-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.kcard-av{width:34px;height:34px;border-radius:50%;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold);flex-shrink:0;border:1px solid var(--bd2)}
+.kcard-info{flex:1;min-width:0}
+.kcard-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kcard-handle{font-size:11px;color:var(--t3)}
+.kcard-nums{text-align:right;flex-shrink:0}
+.kcard-likes{font-size:13px;font-weight:700;color:var(--red)}
+.kcard-date{font-size:10px;color:var(--t4)}
+.kcard-post{font-size:12.5px;color:var(--t1);background:var(--s2);border-radius:7px;padding:9px 11px;margin-bottom:9px;font-style:italic;line-height:1.55;border-left:2px solid var(--bd2)}
+.kcard-analysis{font-size:12px;color:var(--t2);line-height:1.6}
+.kcard-link{font-size:11px;color:var(--blue);display:block;margin-top:7px}
+
+/* ── Funding ── */
+.fund-list{display:flex;flex-direction:column;gap:12px}
+.fcard{background:var(--s1);border:1px solid var(--bd);border-radius:11px;overflow:hidden}
+.fcard-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--bd)}
+.fcard-left{}
+.fcard-co{font-size:14px;font-weight:700}
+.fcard-co a{color:var(--t1)}
+.fcard-co a:hover{color:var(--gold)}
+.fcard-sub{font-size:11px;color:var(--t3);margin-top:2px}
+.fcard-right{text-align:right}
+.fcard-amt{font-size:20px;font-weight:800;color:var(--gold)}
+.fcard-tags{display:flex;gap:5px;justify-content:flex-end;margin-top:4px}
+.rtag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:rgba(201,168,76,.1);color:var(--gold)}
+.sigtag{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:rgba(224,82,82,.1);color:var(--red)}
+.fcard-body{padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ffield{}
+.ffield-l{font-size:10px;font-weight:600;color:var(--t4);letter-spacing:.05em;text-transform:uppercase;margin-bottom:2px}
+.ffield-v{font-size:12.5px;color:var(--t1)}
+.fcard-why{grid-column:1/-1;background:var(--s2);border-radius:7px;padding:9px 12px;font-size:12.5px;color:var(--t2);line-height:1.65;border-left:2px solid var(--gold2)}
+.fcard-link{font-size:11px;color:var(--blue);display:inline-flex;align-items:center;gap:3px;margin-top:4px}
+
+/* ── Tech cards ── */
+.tech-list{display:flex;flex-direction:column;gap:11px}
+.tcard2{background:var(--s1);border:1px solid var(--bd);border-radius:11px;padding:15px 18px}
+.tcard2-head{display:flex;align-items:flex-start;gap:9px;margin-bottom:9px}
+.tcat{font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;background:rgba(155,127,232,.1);color:var(--purple);flex-shrink:0;margin-top:2px;white-space:nowrap}
+.tcard2-title{font-size:13.5px;font-weight:700;line-height:1.4}
+.tcard2-short{font-size:12.5px;color:var(--t2);line-height:1.65;margin-bottom:9px}
+.tcard2-detail{font-size:12.5px;color:var(--t2);background:var(--s2);border-radius:7px;padding:9px 12px;line-height:1.65;border-left:2px solid var(--bd2);display:none}
+.tcard2-detail.open{display:block}
+.tcard2-impl{font-size:12px;color:var(--green);background:rgba(82,196,122,.07);border-left:2px solid var(--green);padding:7px 10px;border-radius:0 5px 5px 0;margin-top:8px;line-height:1.55}
+.tcard2-link{font-size:11px;color:var(--blue);display:inline-block;margin-top:6px}
+
+/* ── Deep reads (newsletter/podcast/institutional) ── */
+.read-list{display:flex;flex-direction:column;gap:12px}
+.rcard{background:var(--s1);border:1px solid var(--bd);border-radius:11px;overflow:hidden}
+.rcard-head{padding:13px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid var(--bd)}
+.rcard-left{}
+.rcard-src{font-size:10px;font-weight:600;color:var(--orange);letter-spacing:.05em;text-transform:uppercase;margin-bottom:3px}
+.rcard-src.inst{color:var(--blue)}
+.rcard-src.media{color:var(--green)}
+.rcard-src.blog{color:var(--purple)}
+.rcard-title{font-size:13.5px;font-weight:700;line-height:1.4}
+.rcard-title a{color:var(--t1)}
+.rcard-title a:hover{color:var(--gold)}
+.rcard-date{font-size:11px;color:var(--t3);flex-shrink:0;white-space:nowrap}
+.rcard-body{padding:12px 16px}
+.rcard-short{font-size:12.5px;color:var(--t2);line-height:1.65;margin-bottom:10px}
+.rcard-pts{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.rcard-pt{font-size:12.5px;color:var(--t2);display:flex;gap:8px;line-height:1.6}
+.rcard-bull{color:var(--gold);font-weight:700;flex-shrink:0}
+.rcard-detail{background:var(--s2);border-radius:8px;padding:12px 14px;display:none;border-left:2px solid var(--bd2)}
+.rcard-detail.open{display:block}
+.rcard-detail h4{font-size:12px;font-weight:600;color:var(--t1);margin:10px 0 5px;letter-spacing:.02em}
+.rcard-detail h4:first-child{margin-top:0}
+.rcard-detail p{font-size:12.5px;color:var(--t2);line-height:1.7;margin-bottom:6px}
+.rcard-detail blockquote{border-left:2px solid var(--gold2);padding-left:10px;margin:8px 0;font-style:italic;color:var(--t2);font-size:12px}
+.rcard-detail ul{padding-left:16px;margin:6px 0}
+.rcard-detail ul li{font-size:12.5px;color:var(--t2);line-height:1.65;margin-bottom:4px}
+.rcard-link{font-size:11px;color:var(--blue);display:inline-block;margin-top:8px}
+
+/* ── Filter bar ── */
+.filters{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.fbtn{font-size:11.5px;padding:4px 11px;border:1px solid var(--bd2);border-radius:20px;background:none;color:var(--t2);cursor:pointer;transition:all .12s}
+.fbtn:hover,.fbtn.on{background:var(--s2);border-color:var(--gold);color:var(--gold)}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px}
+
+@media(max-width:800px){
+  .sidebar{display:none}
+  .main{margin-left:0}
+  .trend-grid,.kol-grid{grid-template-columns:1fr}
+  .fcard-body{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="sidebar">
+  <div class="sb-logo">
+    <a href="index.html" style="text-decoration:none">
+      <div class="sb-brand">CREEKSTONE</div>
+      <div class="sb-sub">Intelligence · 自动 + 手工</div>
+    </a>
+  </div>
+  <div style="padding:6px 0">
+    <a class="sb-item" href="index.html">
+      <span class="sb-dot" style="background:var(--gold)"></span>← 返回主看板
+    </a>
+    <hr style="border:none;border-top:1px solid var(--bd);margin:4px 0">
+    <div class="sb-sec">近期期刊</div>
+    <a class="sb-item active" href="brief_091.html"><span class="sb-dot" style="background:#E05252"></span>第091期 🔥</a>
+    <a class="sb-item" href="brief_090.html"><span class="sb-dot" style="background:#52C47A"></span>第090期</a>
+    <a class="sb-item" href="brief_089.html"><span class="sb-dot" style="background:#5B8FE8"></span>第089期</a>
+    <a class="sb-item" href="brief_088.html"><span class="sb-dot" style="background:#9B7FE8"></span>第088期</a>
+    <a class="sb-item" href="brief_087.html"><span class="sb-dot" style="background:#C9A84C"></span>第087期</a>
+    <a class="sb-item" href="brief_086.html"><span class="sb-dot" style="background:#888"></span>第086期</a>
+    <a class="sb-item" href="brief_085.html"><span class="sb-dot" style="background:#888"></span>第085期</a>
+    <a class="sb-item" href="brief_084.html"><span class="sb-dot" style="background:#888"></span>第084期</a>
+  </div>
+</nav>
+<div class="main">
+<div class="topbar">
+  <div>
+    <div class="topbar-title">Creekstone Intelligence Brief</div>
+    <div class="topbar-sub">第 091 期 · 11-28~11-30 · 周一 · 42 KOL 信号 · 11 Web 信号 · 自动生成框架</div>
+  </div>
+  <div class="search">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#555" stroke-width="2.5">
+      <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+    </svg>
+    <input id="si" type="text" placeholder="搜索…" oninput="doSearch(this.value)">
+  </div>
+</div>
+<div class="content" id="mc">
+
+<div style="background:rgba(92,163,120,.08);border:1px solid rgba(92,163,120,.25);border-radius:8px;padding:10px 14px;margin-bottom:18px;font-size:12px;color:var(--t2);display:flex;align-items:center;gap:10px">
+  <span style="color:#52C47A;font-size:16px">⚡</span>
+  <span>自动生成框架 · 2026-11-30 17:33 SGT · 数据来源：X OAuth1 (29 KOL) + Serper + HN API + Substack API ·
+  <strong style="color:var(--gold)">如需深度加固请联系 Gary</strong></span>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-n">42</div><div class="stat-l">KOL 信号</div></div>
+  <div class="stat"><div class="stat-n">15</div><div class="stat-l">高热帖(♥500+)</div></div>
+  <div class="stat"><div class="stat-n">0</div><div class="stat-l">发布信号</div></div>
+  <div class="stat"><div class="stat-n">0</div><div class="stat-l">融资信号</div></div>
+  <div class="stat"><div class="stat-n">0</div><div class="stat-l">播客更新</div></div>
+  <div class="stat"><div class="stat-n">11</div><div class="stat-l">HN 热帖</div></div>
+</div>
+
+<div class="section" id="trends">
+  <div class="sec-head">
+    <div class="sec-title">🔥 本期高热 KOL 信号</div>
+    <div class="sec-desc">X OAuth1 扫描 29 个账号，按互动量降序，Top 4</div>
+  </div>
+  <hr class="sec-rule">
+  <div class="trend-grid">
+  <div class="tcard hot">
+    <div class="stars">♥2,718</div>
+    <span class="tcard-badge b-hot">@emollick · 本期最强信号</span>
+    <div class="tcard-title">Two years ago. https://t.co/m4hI9IwptO</div>
+    <div class="tcard-body">—</div>
+    <div class="tcard-impl"><a href="https://x.com/emollick/status/2127160325669621890" target="_blank" style="color:var(--blue)">→ X 原帖</a></div>
+  </div>
+  <div class="tcard hot">
+    <div class="stars">♥2,680</div>
+    <span class="tcard-badge b-trend">@levelsio · 高热讨论</span>
+    <div class="tcard-title">So good to be in countries again where you can laptop in cafes (with power outlets) like UAE and Singapore
+
+Absolutely b</div>
+    <div class="tcard-body">anned now in many parts of Western and Southern Europe
+
+Being able to laptop in a cafe is good sign if you're in a growing economy of abundance
+
+Or a shrinking https://t.co/YQRAV7Xhkl</div>
+    <div class="tcard-impl"><a href="https://x.com/levelsio/status/2126987422244507927" target="_blank" style="color:var(--blue)">→ X 原帖</a></div>
+  </div>
+  <div class="tcard">
+    <div class="stars">♥2,010</div>
+    <span class="tcard-badge b-trend">@gregisenberg · 高热讨论</span>
+    <div class="tcard-title">i keep seeing startups win by taking a product people love and removing the subscription, so here are 47 more you could </div>
+    <div class="tcard-body">build with AI agents:
+
+1. a language app sold per language, like a textbook (duolingo)
+
+2. book summaries sold by the shelf. 50 books for $20 (blinkist)
+
+3. a https://t.co/o3CIWpSqMs</div>
+    <div class="tcard-impl"><a href="https://x.com/gregisenberg/status/2126701240675443159" target="_blank" style="color:var(--blue)">→ X 原帖</a></div>
+  </div>
+  <div class="tcard">
+    <div class="stars">♥2,013</div>
+    <span class="tcard-badge b-trend">@levelsio · 高热讨论</span>
+    <div class="tcard-title">Here's how Google suspensions should work I think
+
+You do something bad on one product, you get suspended on that produc</div>
+    <div class="tcard-body">t only, and you can appeal
+
+Not a domino effect where your entire account gets wiped https://t.co/wjFlLu8lRS</div>
+    <div class="tcard-impl"><a href="https://x.com/levelsio/status/2127099729783951839" target="_blank" style="color:var(--blue)">→ X 原帖</a></div>
+  </div></div>
+</div>
+
+<div class="section" id="launches">
+  <div class="sec-head">
+    <div class="sec-title">🚀 产品发布 · Web 信号</div>
+    <div class="sec-desc">Serper Search 自动抓取 · 需人工确认重要性 · 如信号为空说明搜索限额用完</div>
+  </div>
+  <hr class="sec-rule">
+  <div class="launch-list" id="launchList"><div style="padding:12px;color:var(--t3);font-size:12px">本期 Web 抓取未发现明确产品发布，请手动补充</div></div>
+</div>
+
+<div class="section" id="kols">
+  <div class="sec-head">
+    <div class="sec-title">💬 KOL 推文全列表</div>
+    <div class="sec-desc">29 个账号全量扫描 · 按互动量降序</div>
+  </div>
+  <hr class="sec-rule">
+  <div class="kol-grid">
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">LE</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@levelsio</div>
+        <div class="kcard-handle">KOL · X · 2026-11-29</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 1,883</div>
+        <div class="kcard-date">2026-11-29</div>
+      </div>
+    </div>
+    <div class="kcard-post">Guy is stuck with 9 to 5, expensive rent and no product market fit for his side project
+
+Guy quits his job, leaves the UK and moves to South East Asia
+
+Just 3 days later, guy hits the jackpot and makes $20K for his new project
+
+There's something there, maybe it's about finally https://t.co/QegKMnSnDh</div>
+    <a class="kcard-link" href="https://x.com/levelsio/status/2127006772091339034" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">FC</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@fchollet</div>
+        <div class="kcard-handle">KOL · X · 2026-11-29</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 936</div>
+        <div class="kcard-date">2026-11-29</div>
+      </div>
+    </div>
+    <div class="kcard-post">People on this site are so eager to have AI stomp all over them that it's making them say the most retarded shit imaginable.
+
+It is not true that there was only ONE math problem solved between 1880 and 1900. That doesn't pass the faintest of smell tests, and just because you saw https://t.co/RZ5FpeIXrW</div>
+    <a class="kcard-link" href="https://x.com/fchollet/status/2127040033287008473" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">SI</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@simonw</div>
+        <div class="kcard-handle">KOL · X · 2026-11-28</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 939</div>
+        <div class="kcard-date">2026-11-28</div>
+      </div>
+    </div>
+    <div class="kcard-post">Code-driven AI illustrations are more useful than images from dedicated image models: https://t.co/4hJDOY6YxT
+
+I thought Anthropic had a product gap: no equivalent to Nano Banana or ChatGPT Images
+
+They closed it: their text-output models got really good at design through code</div>
+    <a class="kcard-link" href="https://x.com/simonw/status/2126735062469370191" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">EM</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@emollick</div>
+        <div class="kcard-handle">KOL · X · 2026-11-29</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 861</div>
+        <div class="kcard-date">2026-11-29</div>
+      </div>
+    </div>
+    <div class="kcard-post">Number of open math problems solved since the launch of the new Left to Solve site
+
+Almost all are likely extremely minor, but illustrates a problem coming for all of academia: we have no mechanism for absorbing new knowledge (even minor work, which it won't all be) at this rate https://t.co/YxjP2zozxM</div>
+    <a class="kcard-link" href="https://x.com/emollick/status/2127112175215136807" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">LE</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@levelsio</div>
+        <div class="kcard-handle">KOL · X · 2026-11-28</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 967</div>
+        <div class="kcard-date">2026-11-28</div>
+      </div>
+    </div>
+    <div class="kcard-post">I liked this so much I had to make the whole foods version of this https://t.co/7pM1YQrHvq https://t.co/qX34xYLp4V</div>
+    <a class="kcard-link" href="https://x.com/levelsio/status/2126562531678322893" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">EM</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@emollick</div>
+        <div class="kcard-handle">KOL · X · 2026-11-29</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 874</div>
+        <div class="kcard-date">2026-11-29</div>
+      </div>
+    </div>
+    <div class="kcard-post">The personal agents from OpenAI, Google, and Anthropic, as good as they are, are not the main projects of the Labs, especially as OpenAI &amp;amp; Anthropic focus on enterprise.
+
+Muse seems to be a primary AI product for Meta, and I expect the focus (and cash) will keep it evolving fast.</div>
+    <a class="kcard-link" href="https://x.com/emollick/status/2126883401353544080" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">EM</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@emollick</div>
+        <div class="kcard-handle">KOL · X · 2026-11-29</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 761</div>
+        <div class="kcard-date">2026-11-29</div>
+      </div>
+    </div>
+    <div class="kcard-post">Something like this is what we have been expecting. https://t.co/ou7mNvZnUe</div>
+    <a class="kcard-link" href="https://x.com/emollick/status/2127156067075608708" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">LI</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@LinusEkenstam</div>
+        <div class="kcard-handle">KOL · X · 2026-11-29</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 690</div>
+        <div class="kcard-date">2026-11-29</div>
+      </div>
+    </div>
+    <div class="kcard-post">Shenzhen has the most incredible, dense, locked in hardware+AI scene right now. 
+
+I just attended a meet-up, and it was the highest quality of any meet-up I’ve attended in the past 10 years. Mind blow.
+
+It’s like you sit in a room with 50 PhDs that also somehow have a https://t.co/7q0x2X30d9</div>
+    <a class="kcard-link" href="https://x.com/LinusEkenstam/status/2127054735782105088" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">EM</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@emollick</div>
+        <div class="kcard-handle">KOL · X · 2026-11-29</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 605</div>
+        <div class="kcard-date">2026-11-29</div>
+      </div>
+    </div>
+    <div class="kcard-post">Alternative view: We have a technology that can explain the Valsalva Maneuver to anyone in terms they can understand and want to use, thus relieving the pain they would have otherwise suffered (or dangerous things they might have tried instead)
+
+(https://t.co/a3hRZK6SKx) https://t.co/OvweQkXZY6</div>
+    <a class="kcard-link" href="https://x.com/emollick/status/2126893723170795966" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">BE</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@benthompson</div>
+        <div class="kcard-handle">KOL · X · 2026-11-28</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 647</div>
+        <div class="kcard-date">2026-11-28</div>
+      </div>
+    </div>
+    <div class="kcard-post">Dear Meta,
+
+Please build a proper transcription tool into WhatsApp. Using Apple’s transcription is so painful, particularly after you use transcription in any AI app. You have the record button, but no one wants to be a jerk and send recordings. Just give us good transcription.</div>
+    <a class="kcard-link" href="https://x.com/benthompson/status/2126807798214185422" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">LE</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@levelsio</div>
+        <div class="kcard-handle">KOL · X · 2026-11-29</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 571</div>
+        <div class="kcard-date">2026-11-29</div>
+      </div>
+    </div>
+    <div class="kcard-post">Singapore's average wage is $5,000/mo and it has one of the most expensive rents in the world, UAE's real estate isn't cheap either, nor is Seoul where there's 24/7 cafes you can laptop too
+
+So I do not think it's economics at all, but it's culture
+
+A culture that's pro-work vs. https://t.co/ySdoEWnfkF</div>
+    <a class="kcard-link" href="https://x.com/levelsio/status/2126997950044004816" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">EM</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@emollick</div>
+        <div class="kcard-handle">KOL · X · 2026-11-30</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 457</div>
+        <div class="kcard-date">2026-11-30</div>
+      </div>
+    </div>
+    <div class="kcard-post">The AI Labs have been very, very good at predicting the future of AI development but there’s no reason to suspect they will be especially skilled at predicting its implications, especially as you move away from alignment/existential risk to AI’s other impacts on society and work. https://t.co/3dN0Gu9R8c</div>
+    <a class="kcard-link" href="https://x.com/emollick/status/2127205101341442452" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">LE</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@levelsio</div>
+        <div class="kcard-handle">KOL · X · 2026-11-28</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 393</div>
+        <div class="kcard-date">2026-11-28</div>
+      </div>
+    </div>
+    <div class="kcard-post">🏨 I wanted to know why when I book hotels that are newly built I almost always have an exceptionally great experience
+
+Am I just lucky or is it a real pattern?
+
+Turns out it's real: the most recently built hotels (like in the last 5 years ) are also the highest rated hotels https://t.co/Ei19dnzDZR https://t.co/syd2E3iM</div>
+    <a class="kcard-link" href="https://x.com/levelsio/status/2126740332264198353" target="_blank">→ X 原帖</a>
+  </div>
+  <div class="kcard">
+    <div class="kcard-head">
+      <div class="kcard-av">SI</div>
+      <div class="kcard-info">
+        <div class="kcard-name">@simonw</div>
+        <div class="kcard-handle">KOL · X · 2026-11-30</div>
+      </div>
+      <div class="kcard-nums">
+        <div class="kcard-likes">♥ 230</div>
+        <div class="kcard-date">2026-11-30</div>
+      </div>
+    </div>
+    <div class="kcard-post">This conversation was a ton of fun! We talked coding agents, Deep Blue, vibe game development, AI-assisted security research, recursive self-improvement, and snuck in an update on kākāpō breeding season https://t.co/jDcbi1GiGB</div>
+    <a class="kcard-link" href="https://x.com/simonw/status/2127200261739618540" target="_blank">→ X 原帖</a>
+  </div></div>
+</div>
+
+<div class="section" id="funding">
+  <div class="sec-head">
+    <div class="sec-title">💰 融资动态 · Web 信号</div>
+    <div class="sec-desc">Serper Search 自动抓取</div>
+  </div>
+  <hr class="sec-rule">
+  <div class="fund-list"><div style="padding:12px;color:var(--t3);font-size:12px">本期未检测到明确融资信号</div></div>
+</div>
+
+<div class="section" id="tech">
+  <div class="sec-head">
+    <div class="sec-title">🔬 技术前沿 · Web + HN</div>
+    <div class="sec-desc">Serper + Hacker News Algolia API 联合抓取</div>
+  </div>
+  <hr class="sec-rule">
+  <div class="tech-list">
+  <div class="lcard" data-cat="web">
+    <div class="lcard-head">
+      <div class="lcard-icon">🔗</div>
+      <div class="lcard-meta">
+        <div class="lcard-name"><a href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/" target="_blank">Google Will Make AI Agents Use Its MCP Servers. The Gmail One Can't Send Email</a></div>
+        <div class="lcard-who">Hacker News</div>
+      </div>
+    </div>
+    <div class="lcard-body">
+      <div class="lcard-short"></div>
+      <a class="lcard-link" href="https://techstackups.com/articles/google-workspace-ai-agents-mcp/" target="_blank">→ 阅读原文</a>
+    </div>
+  </div>
+  <div class="lcard" data-cat="web">
+    <div class="lcard-head">
+      <div class="lcard-icon">🔗</div>
+      <div class="lcard-meta">
+        <div class="lcard-name"><a href="https://pequalnp.com/pnp" target="_blank">Crowdsourcing AI Agents to Solve P Equals NP</a></div>
+        <div class="lcard-who">Hacker News</div>
+      </div>
+    </div>
+    <div class="lcard-body">
+      <div class="lcard-short"></div>
+      <a class="lcard-link" href="https://pequalnp.com/pnp" target="_blank">→ 阅读原文</a>
+    </div>
+  </div>
+  <div class="lcard" data-cat="web">
+    <div class="lcard-head">
+      <div class="lcard-icon">🔗</div>
+      <div class="lcard-meta">
+        <div class="lcard-name"><a href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/" target="_blank">AI agents now control part of DeepMind's compute for Gemini experiments</a></div>
+        <div class="lcard-who">Hacker News</div>
+      </div>
+    </div>
+    <div class="lcard-body">
+      <div class="lcard-short"></div>
+      <a class="lcard-link" href="https://the-decoder.com/ai-agents-now-control-part-of-deepminds-compute-for-gemini-experiments-but-recursive-self-improvement-remains-distant/" target="_blank">→ 阅读原文</a>
+    </div>
+  </div>
+  <div class="lcard" data-cat="web">
+    <div class="lcard-head">
+      <div class="lcard-icon">🔗</div>
+      <div class="lcard-meta">
+        <div class="lcard-name"><a href="https://fleetlayer.ai/" target="_blank">Show HN: Fleetlayer – Framework for running many AI agents on multiple machines</a></div>
+        <div class="lcard-who">Hacker News</div>
+      </div>
+    </div>
+    <div class="lcard-body">
+      <div class="lcard-short">Hi HN! I ran into many problems when I started running lots of Claude Code sessions in parallel. I quickly ran out of usage, so I signed up for more Claude subs (which Anthropic terms allow.)&lt;p&gt;Runnin</div>
+      <a class="lcard-link" href="https://fleetlayer.ai/" target="_blank">→ 阅读原文</a>
+    </div>
+  </div>
+  <div class="lcard" data-cat="web">
+    <div class="lcard-head">
+      <div class="lcard-icon">🔗</div>
+      <div class="lcard-meta">
+        <div class="lcard-name"><a href="https://benchmarkrouter.newmeasure.ai/" target="_blank">Show HN: Run LLM Benchmarks at 1/10th of the cost</a></div>
+        <div class="lcard-who">Hacker News</div>
+      </div>
+    </div>
+    <div class="lcard-body">
+      <div class="lcard-short">Trying to build a product to simplify the hassle of running LLM benchmarks. 
+We should not look at tweets but actually look at the trajectories!</div>
+      <a class="lcard-link" href="https://benchmarkrouter.newmeasure.ai/" target="_blank">→ 阅读原文</a>
+    </div>
+  </div>
+  <div class="lcard" data-cat="web">
+    <div class="lcard-head">
+      <div class="lcard-icon">🔗</div>
+      <div class="lcard-meta">
+        <div class="lcard-name"><a href="https://huggingface.co/spaces/Jadeikin-1/ikin-zipgate-visualizer" target="_blank">IKIN ZipGate v2.2 – A deterministic 60° lattice spatial benchmark for LLMs</a></div>
+        <div class="lcard-who">Hacker News</div>
+      </div>
+    </div>
+    <div class="lcard-body">
+      <div class="lcard-short"></div>
+      <a class="lcard-link" href="https://huggingface.co/spaces/Jadeikin-1/ikin-zipgate-visualizer" target="_blank">→ 阅读原文</a>
+    </div>
+  </div></div>
+</div>
+
+<div class="section" id="reads">
+  <div class="sec-head">
+    <div class="sec-title">📚 播客 · 最新更新</div>
+    <div class="sec-desc">Latent Space · Import AI · Dwarkesh · Substack API 直连</div>
+  </div>
+  <hr class="sec-rule">
+  <div class="read-list"><div style="padding:12px;color:var(--t3);font-size:12px">本期时间窗内暂无新播客发布</div></div>
+</div>
+
+<div class="footer">
+  Creekstone Intelligence Brief · 第 091 期 · 11-28~11-30 · 周一<br>
+  ⚡ GitHub Actions 自动框架 · X×29 KOL · Serper · HN · Substack<br>
+  🌐 https://garyz13intheloop.github.io/brief/ · https://creekstone-brief.netlify.app/
+</div>
+</div>
+</div>
+</div>
+<script>
+function doSearch(q){document.querySelectorAll('.lcard,.kcard,.fcard,.tcard,.tcard2,.rcard').forEach(c=>{c.style.display=(!q.trim()||c.textContent.toLowerCase().includes(q.toLowerCase()))?'':'none';});}
+function toggleDetail(btn){const d=btn.nextElementSibling;d.classList.toggle('open');btn.textContent=d.classList.contains('open')?'收起 ↑':'展开详细版 ↓';}
+</script>
+</body>
+</html>
